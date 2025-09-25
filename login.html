@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gangu Secondary School | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+
+  <style>
+    /* --- General Reset --- */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    body {
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #10b981, #065f46);
+      color:#fff;
+    }
+
+    header {
+      text-align:center;
+      margin-bottom:2rem;
+    }
+    .logo-img {
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      border:3px solid #fff;
+      object-fit:cover;
+      margin-bottom:0.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-size:2rem;
+      font-weight:800;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    section.section {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 400px;
+      text-align:center;
+    }
+
+    section.section h3 {
+      margin-bottom: 1.5rem;
+      font-size:1.5rem;
+      font-weight:700;
+    }
+
+    input[type="email"], input[type="password"] {
+      width:100%;
+      padding:0.8rem;
+      margin:0.6rem 0;
+      border-radius:8px;
+      border:none;
+      font-size:1rem;
+      outline:none;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.5);
+    }
+
+    button {
+      width:100%;
+      padding:0.8rem;
+      margin-top:1rem;
+      background:#065f46;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      font-size:1rem;
+      cursor:pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background:#10b981;
+      transform:translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    #error {
+      color:#ffcccb;
+      margin-top:1rem;
+      font-size:0.9rem;
+    }
+
+    footer {
+      position:absolute;
+      bottom:10px;
+      font-size:0.9rem;
+      color:#e0f7e9;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="a.jpg" alt="School Logo" class="logo-img" />
+    <h2>Gangu Secondary School</h2>
+  </header>
+     <a href="index.html">Back to home page</a>
+  <section class="section">
+    <h3>Login to Chat</h3>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error"></p>
+  </section>
+
+  <footer>
+    &copy; 2025 Gangu Secondary School. All rights reserved.
+  </footer>
+
+  <script>
+    // 🔹 Firebase Config
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    async function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const errorBox = document.getElementById("error");
+
+      try {
+        const userCredential = await auth.signInWithEmailAndPassword(email, password);
+
+        // Super admin check
+        if (email === "kagendaimran1@gmail.com") {
+          window.location.href = "admin.html";
+          return;
+        }
+
+        // Check Firestore admins
+        const adminDoc = await db.collection("admins").doc(email).get();
+        if (adminDoc.exists) {
+          window.location.href = "admin.html";
+        } else {
+          window.location.href = "user.html";
+        }
+
+      } catch (error) {
+        errorBox.textContent = error.message;
+      }
+    }
+  </script>
+  <script>
+  // Prevent context menu
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Disable certain keys
+  document.addEventListener('keydown', function(e) {
+    // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+    if (
+      e.keyCode === 123 || 
+      (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+      (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))
+    ) {
+      e.preventDefault();
+      alert('Viewing source code is disabled on this page.');
+    }
+  });
+</script>
+
+</body>
+</html>

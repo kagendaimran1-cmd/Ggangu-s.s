@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gangu Secondary School | Admin Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    body { background: linear-gradient(135deg,#10b981,#065f46); color:#fff; height:100vh; display:flex; flex-direction:column; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:rgba(0,0,0,0.3); box-shadow:0 4px 15px rgba(0,0,0,0.3);}
+    .logo-img { width:60px; height:60px; border-radius:50%; }
+    h2 { font-weight:800; font-size:1.5rem; }
+    #chatContainer { flex:1; padding:1rem; overflow-y:auto; display:flex; flex-direction:column; gap:0.8rem; margin:1rem auto; width:90%; max-width:700px; background:rgba(255,255,255,0.1); border-radius:15px; backdrop-filter:blur(10px);}
+    .message { padding:0.8rem 1rem; border-radius:12px; max-width:70%; word-wrap:break-word; }
+    .admin { background:#065f46; align-self:flex-end; color:#fff; }
+    .user { background:#ffffff; align-self:flex-start; color:#065f46; }
+    .input-area { display:flex; gap:0.5rem; margin:1rem auto; width:90%; max-width:700px; }
+    .input-area input { flex:1; padding:0.7rem; border-radius:10px; border:none; font-size:1rem; }
+    .input-area button { padding:0.7rem 1rem; background:#065f46; color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer; transition:0.3s;}
+    .input-area button:hover { background:#10b981; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="a.jpg" alt="School Logo" class="logo-img">
+    <h2>Admin Chat Platform</h2>
+  </header>
+     <a href="login.html"><button>back to login page</button></a>
+  <div id="chatContainer"></div>
+
+  <div class="input-area">
+    <input type="text" id="msgInput" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // Display messages in real-time
+    const chatContainer = document.getElementById('chatContainer');
+
+    db.collection('chat').orderBy('timestamp').onSnapshot(snapshot=>{
+      chatContainer.innerHTML='';
+      snapshot.forEach(doc=>{
+        const data = doc.data();
+        const div = document.createElement('div');
+        div.classList.add('message');
+        div.classList.add(data.sender === 'admin' ? 'admin' : 'user');
+        div.textContent = data.sender + ": " + data.message;
+        chatContainer.appendChild(div);
+      });
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+
+    async function sendMessage() {
+      const msgInput = document.getElementById('msgInput');
+      const msg = msgInput.value.trim();
+      if(!msg) return;
+      await db.collection('chat').add({
+        message: msg,
+        sender: 'admin',
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      msgInput.value='';
+    }
+  </script>
+<script>
+  // Prevent context menu
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Disable certain keys
+  document.addEventListener('keydown', function(e) {
+    // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+    if (
+      e.keyCode === 123 || 
+      (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+      (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))
+    ) {
+      e.preventDefault();
+      alert('Viewing source code is disabled on this page.');
+    }
+  });
+</script>
+
+</body>
+</html>

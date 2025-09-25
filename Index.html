@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gangu Secondary School</title>
+
+<!-- PyScript -->
+<link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+<script defer src="https://pyscript.net/latest/pyscript.js"></script>
+
+<style>
+/* ===== General Reset ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+
+/* ===== Body & Layout ===== */
+body { background:#f5f5f5; color:#333; line-height:1.6; }
+header { background:#4b6cb7; color:white; padding:20px; text-align:center; position:relative; box-shadow:0 3px 10px rgba(0,0,0,0.2); }
+header img { width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid white; display:block; margin:0 auto 10px; }
+header h1 { font-size:2.2em; margin-bottom:5px; }
+header p { font-size:1.1em; font-weight:bold; letter-spacing:1px; }
+
+/* ===== Navigation ===== */
+nav { display:flex; justify-content:center; gap:20px; margin-top:10px; flex-wrap:wrap; }
+nav a { text-decoration:none; color:white; padding:10px 15px; border-radius:8px; transition:0.3s; background:#3a539b; }
+nav a:hover { background:#2c3e70; }
+
+/* ===== Hero Section ===== */
+.hero { background: url('https://images.unsplash.com/photo-1596496050213-7b4f891d1a5d?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat; height:60vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white; }
+.hero h2 { font-size:2.5em; margin-bottom:10px; text-shadow:2px 2px 6px rgba(0,0,0,0.5);}
+.hero p { font-size:1.2em; background:rgba(0,0,0,0.4); padding:10px 20px; border-radius:10px; }
+
+/* ===== About Snippet ===== */
+.section { padding:50px 20px; max-width:1200px; margin:0 auto; background:white; margin-bottom:20px; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.section h3 { text-align:center; font-size:2em; margin-bottom:20px; color:#4b6cb7; }
+.section p { text-align:center; font-size:1.1em; max-width:800px; margin:0 auto; }
+
+/* ===== Footer ===== */
+footer { background:#4b6cb7; color:white; text-align:center; padding:20px; font-size:0.95em; }
+footer a { color:white; text-decoration:underline; }
+
+/* ===== Buttons ===== */
+.btn { display:inline-block; padding:12px 25px; background:#4b6cb7; color:white; border-radius:10px; text-decoration:none; font-weight:bold; transition:0.3s; margin-top:15px; }
+.btn:hover { background:#3a539b; }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="https://images.unsplash.com/photo-1596496050213-7b4f891d1a5d?auto=format&fit=crop&w=100&q=80" alt="Gangu School Logo">
+    <h1>Gangu Secondary School</h1>
+    <p>We Dedicate | Educate | Inspire</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="academics.html">Academics</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login to chat with the admins</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Gangu Secondary School</h2>
+    <p>Empowering students to achieve excellence in academics and life.</p>
+    <a class="btn" href="about.html">Learn More</a>
+</section>
+
+<section class="section">
+    <h3>Our Origin</h3>
+    <p>Gangu Secondary School was founded to provide quality education with a focus on dedication, inspiration, and holistic student development. Our vision is to nurture future leaders and innovators through a supportive and motivating learning environment.</p>
+</section>
+
+<section class="section">
+    <h3>Quick Links</h3>
+    <p>Explore our academics, meet our staff, and connect with us through our online platforms. Every section of our school website is designed to keep you informed and inspired.</p>
+</section>
+
+<!-- ===== PyScript for Backend (placeholder) ===== -->
+<py-script>
+# PyScript backend placeholder
+from js import console
+
+console.log("PyScript backend ready!")
+# You can later implement admin login, chat, file upload etc.
+</py-script>
+<script>
+  // Prevent context menu
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Disable certain keys
+  document.addEventListener('keydown', function(e) {
+    // F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U, Ctrl+S
+    if (
+      e.keyCode === 123 || 
+      (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) ||
+      (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))
+    ) {
+      e.preventDefault();
+      alert('Viewing source code is disabled on this page.');
+    }
+  });
+</script>
+
+<footer>
+    &copy; 2025 Gangu Secondary School. All rights reserved. | <a href="contact.html">Contact Us</a>
+</footer>
+
+</body>
+</html>
